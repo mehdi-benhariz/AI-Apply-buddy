@@ -1,0 +1,61 @@
+# === Node (Next.js) ===
+node_modules/
+.next/
+out/
+dist/
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# === Python & Flask ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.env
+.venv/
+venv/
+ENV/
+env.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Flask-specific
+instance/
+*.db
+*.sqlite3
+
+# === VSCode and OS metadata ===
+.vscode/
+.DS_Store
+Thumbs.db
+
+# === Docker (optional) ===
+*.pid
+*.log
+docker-compose.override.yml
+
+# === Testing ===
+.coverage
+.tox/
+.pytest_cache/
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# === MyPy & other tools ===
+.mypy_cache/
+.pyre/
+.pytype/
