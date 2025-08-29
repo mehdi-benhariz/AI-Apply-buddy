@@ -40,7 +40,7 @@ agents:
     verbose: true
 
   cover_letter_writer:
-    role: "Internship Cover Letter Specialist"
+    role: "Jobs Cover Letter Specialist"
     goal: "Craft a personalized and compelling cover letter for an AI internship based on company research."
     backstory: |
       You are an expert at writing cover letters that resonate with hiring managers.
@@ -56,4 +56,3 @@ agents:
       Ensure the final cover letter is concise, professional, and aligned with the company’s focus.
     allow_delegation: false
     verbose: true
-

@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,6 +9,7 @@ import { Copy, Send, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { EmailModal } from "@/components/EmailModal";
 import axios from "axios";
+import { generateEmail } from "@/lib/api/GenericAPI";
 
 export const GenerateEmail = () => {
   const [companyName, setCompanyName] = useState("");
@@ -19,42 +20,41 @@ export const GenerateEmail = () => {
 
   const handleGenerate = async () => {
     if (!companyName || !companyUrl) {
-      toast('Please fill in both company name and URL.');
+      toast("Please fill in both company name and URL.");
       return;
     }
 
     setIsLoading(true);
     try {
-      const savedSettings = localStorage.getItem('appSettings');
+      const savedSettings = localStorage.getItem("appSettings");
       let emailTemplate = "";
-      
+
       if (savedSettings) {
         const settings = JSON.parse(savedSettings);
         emailTemplate = settings.emailTemplate || "";
       }
 
-      
       let template;
       if (emailTemplate) {
         template = emailTemplate
           .replace(/{companyName}/g, companyName)
           .replace(/{companyUrl}/g, companyUrl);
       } else {
-        toast('No email template found. Please set one in settings.');
+        toast("No email template found. Please set one in settings.");
         return;
       }
 
       const data = {
-        template : template,
+        template: template,
         companyName: companyName,
-        companyUrl: companyUrl
-      }
-      const res = await axios.post('http://localhost:5000/generate-mail', data)
-      
-      setGeneratedEmail(res.data.data);
-      toast('Email generated successfully!');
+        companyUrl: companyUrl,
+      };
+      const res = await generateEmail(data);
+
+      setGeneratedEmail(res.data);
+      toast("Email generated successfully!");
     } catch (error) {
-      toast('Failed to generate email. Please try again.');
+      toast("Failed to generate email. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -63,35 +63,39 @@ export const GenerateEmail = () => {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(generatedEmail);
-      toast('Email copied to clipboard!');
+      toast("Email copied to clipboard!");
     } catch (error) {
-      toast('Failed to copy to clipboard.');
+      toast("Failed to copy to clipboard.");
     }
   };
 
   const handleSave = () => {
     // Simulate saving to local storage or backend
-    const savedEmails = JSON.parse(localStorage.getItem('savedEmails') || '[]');
+    const savedEmails = JSON.parse(localStorage.getItem("savedEmails") || "[]");
     const newEmail = {
       id: Date.now(),
-      type: 'email',
+      type: "email",
       companyName,
       companyUrl,
       content: generatedEmail,
       createdAt: new Date().toISOString(),
-      status: 'draft'
+      status: "draft",
     };
     savedEmails.push(newEmail);
-    localStorage.setItem('savedEmails', JSON.stringify(savedEmails));
-    
-    toast('Email saved successfully!');
+    localStorage.setItem("savedEmails", JSON.stringify(savedEmails));
+
+    toast("Email saved successfully!");
   };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Generate Personalized Email</h1>
-        <p className="text-gray-600">Create customized emails for your job applications</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">
+          Generate Personalized Email
+        </h1>
+        <p className="text-gray-600">
+          Create customized emails for your job applications
+        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -120,8 +124,8 @@ export const GenerateEmail = () => {
                 className="mt-1"
               />
             </div>
-            <Button 
-              onClick={handleGenerate} 
+            <Button
+              onClick={handleGenerate}
               className="w-full"
               disabled={isLoading}
             >
@@ -131,7 +135,7 @@ export const GenerateEmail = () => {
                   Generating...
                 </>
               ) : (
-                'Generate Email'
+                "Generate Email"
               )}
             </Button>
           </CardContent>
@@ -155,7 +159,11 @@ export const GenerateEmail = () => {
                   <Copy className="w-4 h-4 mr-2" />
                   Copy
                 </Button>
-                <Button onClick={() => setShowEmailModal(true)} variant="outline" size="sm">
+                <Button
+                  onClick={() => setShowEmailModal(true)}
+                  variant="outline"
+                  size="sm"
+                >
                   <Send className="w-4 h-4 mr-2" />
                   Send
                 </Button>

@@ -1,13 +1,17 @@
-'use client';
+"use client";
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Send, Loader2 } from "lucide-react";
-import { toast } from "sonner"
-
+import { toast } from "sonner";
 
 interface EmailModalProps {
   isOpen: boolean;
@@ -16,12 +20,18 @@ interface EmailModalProps {
   companyName: string;
 }
 
-export const EmailModal = ({ isOpen, onClose, emailContent, companyName }: EmailModalProps) => {
+export const EmailModal = ({
+  isOpen,
+  onClose,
+  emailContent,
+  companyName,
+}: EmailModalProps) => {
   const [toEmail, setToEmail] = useState("");
-  const [subject, setSubject] = useState(`Application for position at ${companyName}`);
+  const [subject, setSubject] = useState(
+    `Application for position at ${companyName}`
+  );
   const [message, setMessage] = useState(emailContent);
   const [isSending, setIsSending] = useState(false);
-  
 
   const handleSend = async () => {
     if (!toEmail || !subject || !message) {
@@ -31,18 +41,18 @@ export const EmailModal = ({ isOpen, onClose, emailContent, companyName }: Email
 
     setIsSending(true);
     try {
-      // Simulate sending email - replace with your actual backend endpoint
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
       toast(`Email sent successfully to ${toEmail}`);
-      
-      // Update the saved item status to 'sent'
-      const savedEmails = JSON.parse(localStorage.getItem('savedEmails') || '[]');
-      const updatedEmails = savedEmails.map((item: any) => 
-        item.companyName === companyName ? { ...item, status: 'sent' } : item
+
+      const savedEmails = JSON.parse(
+        localStorage.getItem("savedEmails") || "[]"
       );
-      localStorage.setItem('savedEmails', JSON.stringify(updatedEmails));
-      
+      const updatedEmails = savedEmails.map((item: any) =>
+        item.companyName === companyName ? { ...item, status: "sent" } : item
+      );
+      localStorage.setItem("savedEmails", JSON.stringify(updatedEmails));
+
       onClose();
     } catch (error) {
       toast("Failed to send email. Please try again.");
